@@ -1,6 +1,6 @@
 # GlowUpSV
 
-Tienda en línea de looksmaxxing y grooming para hombres en El Salvador.
+Tienda en línea de looksmaxxing para hombres en El Salvador.
 Misma estructura de páginas y flujo de compra que la tienda de referencia, con marca, paleta y catálogo propios.
 
 Paleta (igual que el inventario): fondo `#12100e`, acentos oro/bronce `#c4a35a` y `#d4af37`.

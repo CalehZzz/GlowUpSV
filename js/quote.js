@@ -2,8 +2,9 @@
 // GlowUpSV · Cotizador IA (panel + foto → Cloud Function cotizarConIA)
 // ════════════════════════════════════════════════════════════════
 
-const QUOTE_WA_PRIMARY = '#';
-const QUOTE_WA_LABEL = 'WhatsApp pendiente';
+const QUOTE_WA_PRIMARY = 'https://wa.me/50373263663';
+const QUOTE_WA_LABEL = '73263663';
+const QUOTE_SUPPORT_EMAIL = 'glowupsvsupport@gmail.com';
 const QUOTE_MAX_IMAGE_BYTES = 900000; // ~0.9 MB antes de base64
 // false = visible para todos. true = solo admins.
 const QUOTE_ADMIN_ONLY = false;
@@ -66,7 +67,7 @@ function ensureQuoteUI() {
     <div class="quote-hd">
       <div>
         <h2 id="quoteTitle">Cotizar</h2>
-        <p class="quote-sub">Pregunta por un producto de grooming o sube una foto.</p>
+        <p class="quote-sub">Pregunta por un producto o sube una foto.</p>
       </div>
       <button type="button" class="xbtn" id="quoteCloseBtn" aria-label="Cerrar">✕</button>
     </div>
@@ -115,7 +116,7 @@ function ensureQuoteUI() {
 
   appendQuoteBubble(
     'bot',
-    'Hola, soy el cotizador de GlowUpSV. Dime qué producto de grooming necesitas o adjunta una foto y te digo si hay stock, precio y alternativas.'
+    'Hola, soy el cotizador de GlowUpSV. Dime qué producto necesitas o adjunta una foto y te digo si hay stock, precio y alternativas.'
   );
 }
 
@@ -338,7 +339,7 @@ function answerStoreFaqLocal(message) {
     return 'Puedes escribirnos por WhatsApp al ' + wa + '.';
   }
   if (/\b(correo|email|e-mail|mail\b)\b/.test(t)) {
-    return 'El correo de GlowUpSV se publicará con el lanzamiento.';
+    return 'Nuestro correo es ' + QUOTE_SUPPORT_EMAIL + '.';
   }
   if (/\b(envio|envios|domicilio)\b/.test(t)) {
     return 'Pedidos en línea con envío a domicilio en todo El Salvador. ' +
@@ -350,7 +351,7 @@ function answerStoreFaqLocal(message) {
   if (/\b(pagina|web\b|glowupsv)\b/.test(t)) {
     return 'GlowUpSV es una tienda en línea con envío a domicilio en El Salvador.';
   }
-  return 'GlowUpSV es una tienda en línea de looksmaxxing y grooming para hombres. Todos los pedidos se envían a domicilio en El Salvador.';
+  return 'GlowUpSV es una tienda en línea de looksmaxxing para hombres. Todos los pedidos se envían a domicilio en El Salvador.';
 }
 
 function looksLikeOffTopicLocal(message) {
@@ -376,7 +377,7 @@ function localQuoteFallback(message) {
   const contact = {
     phones: [QUOTE_WA_LABEL],
     waPrimary: QUOTE_WA_PRIMARY,
-    footer: 'Si tienes dudas, escríbenos por WhatsApp al WhatsApp pendiente.'
+    footer: 'Si tienes dudas, escríbenos por WhatsApp al 73263663.'
   };
   if (looksLikeOffTopicLocal(q)) {
     return {
@@ -568,7 +569,7 @@ async function requestQuote(message, image) {
       contact: {
         phones: [QUOTE_WA_LABEL],
         waPrimary: QUOTE_WA_PRIMARY,
-        footer: 'Si tienes dudas, escríbenos por WhatsApp al WhatsApp pendiente.'
+        footer: 'Si tienes dudas, escríbenos por WhatsApp al 73263663.'
       }
     };
   }
@@ -629,7 +630,7 @@ async function onQuoteSubmit(ev) {
     if (pending && pending.parentNode) pending.parentNode.removeChild(pending);
     appendQuoteBubble(
       'bot',
-      'No pude cotizar ahora. Intenta de nuevo o escríbenos al WhatsApp pendiente por WhatsApp.',
+      'No pude cotizar ahora. Intenta de nuevo o escríbenos al 73263663 por WhatsApp.',
       false
     );
   } finally {
