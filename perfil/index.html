@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlowUpSV · Mi Perfil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-functions-compat.js"></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#12100e">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="profile">
+
+<!-- ═══ PROFILE ═══ -->
+<div class="page active" id="page-profile">
+  <div class="profile-pg">
+    <h2>GlowUpSV</h2>
+    <div class="profile-card">
+      <div id="profileInfo"></div>
+      <hr class="divider" style="margin:0 0 20px">
+
+      <p style="font-size:.82rem;color:var(--g500);margin:0 0 16px">GlowUpSV envía todos los pedidos a domicilio. No hay retiro ni sucursal.</p>
+      <select id="profileSucursal" class="fselect hidden" hidden>
+        <option value="domicilio" selected>Envío a domicilio</option>
+      </select>
+      <div id="profileAcademic" hidden style="display:none">
+        <select id="profileGrade" class="fselect"><option value=""></option></select>
+        <select id="profileSection" class="fselect"><option value=""></option></select>
+      </div>
+
+      <div id="profileShipping">
+        <p style="font-size:.88rem;font-weight:600;color:var(--g700);margin:16px 0 4px">Datos de envío <span style="font-weight:400;color:var(--g400)">(opcional)</span></p>
+        <p style="font-size:.78rem;color:var(--g400);margin-bottom:16px">Guardá tu dirección una vez y se autocompletará en tus próximos pedidos a domicilio.</p>
+        <div class="frow">
+          <div>
+            <label class="flabel">Teléfono</label>
+            <input type="tel" id="profileShipPhone" class="finput" placeholder="7000-0000" inputmode="tel">
+          </div>
+          <div>
+            <label class="flabel">Teléfono adicional</label>
+            <input type="tel" id="profileShipPhone2" class="finput" placeholder="7000-0000" inputmode="tel">
+          </div>
+        </div>
+        <div class="frow">
+          <div>
+            <label class="flabel">Departamento</label>
+            <select id="profileShipDepartment" class="fselect">
+              <option value="">Seleccionar...</option>
+              <option>Ahuachapán</option>
+              <option>Santa Ana</option>
+              <option>Sonsonate</option>
+              <option>Chalatenango</option>
+              <option>La Libertad</option>
+              <option>San Salvador</option>
+              <option>Cuscatlán</option>
+              <option>La Paz</option>
+              <option>Cabañas</option>
+              <option>San Vicente</option>
+              <option>Usulután</option>
+              <option>San Miguel</option>
+              <option>Morazán</option>
+              <option>La Unión</option>
+            </select>
+          </div>
+          <div>
+            <label class="flabel">Municipio</label>
+            <input type="text" id="profileShipCity" class="finput" placeholder="Ej. Soyapango">
+          </div>
+        </div>
+        <label class="flabel">Dirección</label>
+        <input type="text" id="profileShipAddress" class="finput" placeholder="Calle, número, colonia, pasaje...">
+        <label class="flabel">Punto de referencia</label>
+        <input type="text" id="profileShipRef" class="finput" placeholder="Portón negro, frente al parque...">
+        <label class="flabel">Indicaciones (opcional)</label>
+        <input type="text" id="profileShipNotes" class="finput" placeholder="Instrucciones para la entrega...">
+      </div>
+
+      <div id="profileLedArenaSection" class="hidden">
+        <hr class="divider" style="margin:20px 0">
+        <p style="font-size:.88rem;font-weight:600;color:var(--g700);margin:0 0 4px">LED Arena</p>
+        <p style="font-size:.78rem;color:var(--g400);margin-bottom:12px">Tu récord del minijuego de supervivencia (se guarda en la nube).</p>
+        <div id="profileLedArena" class="profile-led-arena" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px">
+          <div style="background:var(--b50);border:1px solid var(--b200);border-radius:10px;padding:10px;text-align:center">
+            <div style="font-size:.68rem;color:var(--g400)">Mejor puntaje</div>
+            <div style="font-weight:800;color:var(--g900)" id="profLedScore">0</div>
+          </div>
+          <div style="background:var(--b50);border:1px solid var(--b200);border-radius:10px;padding:10px;text-align:center">
+            <div style="font-size:.68rem;color:var(--g400)">Kills récord</div>
+            <div style="font-weight:800;color:var(--g900)" id="profLedKills">0</div>
+          </div>
+          <div style="background:var(--b50);border:1px solid var(--b200);border-radius:10px;padding:10px;text-align:center">
+            <div style="font-size:.68rem;color:var(--g400)">Partidas</div>
+            <div style="font-weight:800;color:var(--g900)" id="profLedGames">0</div>
+          </div>
+        </div>
+        <button type="button" class="btn-auth" style="background:linear-gradient(135deg,#c4a35a,#d4af37);color:#12100e;margin-bottom:8px" onclick="location.href='/juego/'">Jugar LED Arena →</button>
+      </div>
+
+      <button class="btn-auth" onclick="saveProfile()">Guardar cambios</button>
+      <button onclick="doLogout()" style="width:100%;margin-top:10px;padding:11px;border-radius:9px;border:1.5px solid #fca5a5;background:transparent;color:#fca5a5;font-family:var(--font);font-size:.87rem;font-weight:700;cursor:pointer;transition:all .16s" onmouseover="this.style.background='rgba(220,38,38,.16)'" onmouseout="this.style.background='transparent'">Cerrar Sesión</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SCRIPTS (orden importante: config y components primero, init al final) ═══ -->
+<script src="/js/config.js"></script>
+<script src="/js/components.js"></script>
+<script src="/js/mock-catalog.js"></script>
+<script src="/js/products.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/holiday.js"></script>
+<script src="/js/discounts.js"></script>
+<script src="/js/credits.js"></script>
+<script src="/js/admin.js"></script>
+<script src="/js/shipping-map.js"></script>
+<script src="/js/cart.js"></script>
+<script src="/js/orders.js"></script>
+<script src="/js/catalog.js"></script>
+<script src="/js/profile.js"></script>
+<script src="/js/utils.js"></script>
+<script src="/js/quote.js"></script>
+<script src="/js/init.js"></script>
+</body>
+</html>
