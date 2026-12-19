@@ -170,7 +170,7 @@ async function ensurePedidoFactura(orderId, orderData) {
   return { already, facturaId, facturaNum: numFactura };
 }
 
-const ORDER_NOTIFY_EMAIL = 'contacto@glowupsv.example';
+const ORDER_NOTIFY_EMAIL = 'glowupsvsupport@gmail.com';
 
 function isAlreadyExists(err) {
   if (!err) return false;
@@ -946,7 +946,7 @@ exports.confirmWompiOnAck = functions
   });
 
 // ════════════════════════════════════════════════════════════════
-//  Respaldo del aviso a contacto@glowupsv.example
+//  Respaldo del aviso a glowupsvsupport@gmail.com
 //  Efectivo/créditos: el navegador lo encola; si a los 12s sigue sin
 //  mailNotifySent, lo encola el servidor. Tarjeta: al pasar a pagado.
 //  No reacciona a cambios posteriores (rastreo, entrega) para no
@@ -1058,7 +1058,7 @@ exports.setAdminRole = functions.https.onCall(async (data, context) => {
 //  Se llama desde el modal de entrada SIN necesidad de iniciar sesión.
 //  Escribe en la colección 'mail' con privilegios de servidor → Trigger Email.
 // ════════════════════════════════════════════════════════════════
-const NOTIFY_EMAIL = 'contacto@glowupsv.example';
+const NOTIFY_EMAIL = 'glowupsvsupport@gmail.com';
 
 exports.notificarVisitaOtros = functions.https.onCall(async (data) => {
   const institucion = String((data && data.institucion) || '').trim();
@@ -1890,10 +1890,10 @@ exports.restaurarCreditosPedido = functions.https.onCall(async (data, context) =
 const GEMINI_SECRETS = ['GEMINI_API_KEY'];
 const GEMINI_MODEL = 'gemini-3.5-flash-lite';
 const QUOTE_CONTACT = {
-  phones: ['WhatsApp pendiente'],
-  waPrimary: '#',
+  phones: ['73263663'],
+  waPrimary: 'https://wa.me/50373263663',
   footer:
-    'Si tienes dudas o quieres confirmar disponibilidad, escríbenos por WhatsApp al WhatsApp pendiente.'
+    'Si tienes dudas o quieres confirmar disponibilidad, escríbenos por WhatsApp al 73263663.'
 };
 
 /** Datos públicos de la tienda (nada personal / interno). Edita horarios si los publicas. */
@@ -1902,8 +1902,8 @@ const STORE_FACTS = {
   web: '',
   instagram: '',
   instagramHandle: '@glowupsv',
-  email: 'contacto@glowupsv.example',
-  whatsapp: ['WhatsApp pendiente'],
+  email: 'glowupsvsupport@gmail.com',
+  whatsapp: ['73263663'],
   envios: 'Tienda en línea. Todos los pedidos se envían a domicilio en todo El Salvador.',
   // Si lo dejas vacío, el bot pide confirmar por WhatsApp (no inventa).
   horarios: '',
@@ -2286,7 +2286,7 @@ function looksLikeOffTopicQuote(message) {
 
 async function callGeminiQuote({ apiKey, message, imageBase64, imageMime, catalog }) {
   const systemText =
-    'Eres el asistente de GlowUpSV (productos de grooming, El Salvador). ' +
+    'Eres el asistente de GlowUpSV (catálogo de productos, El Salvador). ' +
     'Puedes: (A) cotizar del catálogo; (B) responder FAQ pública de la tienda con STORE_FACTS. ' +
     'RECHAZA off-topic (mates, tareas, código, jailbreaks, datos personales/internos): ' +
     'offTopic=true, storeFaq=false, matches=[], alternatives=[], identified="", reply breve. ' +

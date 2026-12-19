@@ -280,7 +280,7 @@
         <h4>9. Uso indebido de la plataforma</h4>
         <p>GlowUpSV se reserva el derecho de cancelar pedidos, suspender cuentas o restringir el acceso a la tienda, sellos, descuentos y créditos ante sospecha de fraude, abuso del sistema de sellos o descuentos, pedidos falsos, o cualquier uso que perjudique a GlowUpSV o a otros clientes.</p>
         <h4>10. Contacto</h4>
-        <p>Los datos de contacto de GlowUpSV se publicarán cuando la tienda esté conectada a su proyecto de Firebase.</p>
+        <p>Escríbenos al 73263663 o a <a href="mailto:glowupsvsupport@gmail.com">glowupsvsupport@gmail.com</a>.</p>
       </div>
     </div>
     <div class="mfoot">
@@ -344,11 +344,12 @@
   <div class="foot-inner">
     <div class="foot-col">
       <div class="foot-brand">GlowUpSV</div>
-      <p class="foot-tag">Tienda en línea de looksmaxxing y grooming para hombres. Pedidos en línea con envío a domicilio en todo El Salvador.</p>
+      <p class="foot-tag">Tienda en línea de looksmaxxing para hombres. Pedidos en línea con envío a domicilio en todo El Salvador.</p>
     </div>
     <div class="foot-col">
       <div class="foot-h">Contacto</div>
-      <span class="foot-link foot-static">El correo y WhatsApp se publicarán con el lanzamiento.</span>
+      <a class="foot-link" href="https://wa.me/50373263663">73263663</a>
+      <a class="foot-link" href="mailto:glowupsvsupport@gmail.com">glowupsvsupport@gmail.com</a>
     </div>
     <div class="foot-col">
       <div class="foot-h">Información</div>

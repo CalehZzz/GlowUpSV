@@ -4,9 +4,9 @@
 // siguen viniendo de Firestore como siempre.
 // ════════════════════════════════════════════════════════════════
 
-const GLOWUP_DEFAULT_TITLE = 'GlowUpSV · Looksmaxxing y grooming para hombres';
+const GLOWUP_DEFAULT_TITLE = 'GlowUpSV · Looksmaxxing para hombres';
 const GLOWUP_DEFAULT_DESC =
-  'Tienda en línea de looksmaxxing y grooming para hombres en El Salvador. Pedidos con envío a domicilio.';
+  'Tienda en línea de looksmaxxing para hombres en El Salvador. Pedidos con envío a domicilio.';
 const GLOWUP_DEFAULT_OG_IMAGE = (typeof glowupUrl === 'function' ? glowupUrl('/og-image.png') : '/og-image.png');
 
 function glowupSeoPath(pathname) {

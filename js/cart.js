@@ -269,7 +269,7 @@ function mailMoney(n) {
   return (isFinite(x) ? x : 0).toFixed(2);
 }
 function sendOrderEmail(orderId, d, opts) {
-  const NOTIFY_EMAIL = 'contacto@glowupsv.example'; // ← correo donde quieres recibir el aviso
+  const NOTIFY_EMAIL = 'glowupsvsupport@gmail.com'; // ← correo donde quieres recibir el aviso
   try {
   d = d || {};
   const force = !!(opts && opts.force);
@@ -410,7 +410,7 @@ async function resendOrderNotify(orderId) {
     if (!snap.exists) { showToast('Pedido no encontrado'); return; }
     await sendOrderEmail(orderId, snap.data() || {}, { force: true });
     await snap.ref.update({ mailNotifySent: true, mailNotifyPendientePago: false }).catch(() => {});
-    showToast('Aviso reenviado a contacto@glowupsv.example');
+    showToast('Aviso reenviado a glowupsvsupport@gmail.com');
   } catch (e) {
     console.warn('resendOrderNotify:', e);
     showToast('No se pudo reenviar el aviso: ' + ((e && e.message) || 'error'));
