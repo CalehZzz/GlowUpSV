@@ -23,11 +23,17 @@ function picoPublicOrigin() {
 }
 
 function picoTrackingPageUrl(code) {
-  return picoPublicOrigin() + '/seguimiento/?id=' + encodeURIComponent(String(code || '').trim());
+  const path = '/seguimiento/?id=' + encodeURIComponent(String(code || '').trim());
+  const origin = picoPublicOrigin();
+  if (origin) return origin + path;
+  return typeof glowupUrl === 'function' ? glowupUrl(path) : path;
 }
 
 function picoRateOrderUrl(orderId) {
-  return picoPublicOrigin() + '/mis-pedidos/?calificar=' + encodeURIComponent(String(orderId || '').trim());
+  const path = '/mis-pedidos/?calificar=' + encodeURIComponent(String(orderId || '').trim());
+  const origin = picoPublicOrigin();
+  if (origin) return origin + path;
+  return typeof glowupUrl === 'function' ? glowupUrl(path) : path;
 }
 
 function picoTrackLabel(id) {
@@ -113,7 +119,10 @@ function deliveredRateEmailHtml(d) {
   const name = picoTrackEsc(picoFirstName(d.name));
   const code = picoTrackEsc(d.code || '');
   const rateUrl = picoTrackEsc(d.rateUrl || '');
-  const ordersUrl = picoTrackEsc(picoPublicOrigin() + '/mis-pedidos/');
+  const ordersHref = picoPublicOrigin()
+    ? (picoPublicOrigin() + '/mis-pedidos/')
+    : (typeof glowupUrl === 'function' ? glowupUrl('/mis-pedidos/') : '/mis-pedidos/');
+  const ordersUrl = picoTrackEsc(ordersHref);
   return `
     <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:auto;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #c7d2e0;color:#0f172a">
       <div style="background:#0f172a;color:#fff;padding:18px 22px;font-weight:700">GlowUpSV</div>
@@ -548,7 +557,7 @@ async function initPicoSeguimientoPage() {
       <p class="pico-seg-sub">Pedido ${picoTrackEsc(code)}</p>
       <div class="pico-seg-id">${picoTrackEsc(code)}</div>
       ${picoTimelineHtml(status, history)}
-      ${status === 'entregado' ? `<p class="pico-seg-sub" style="margin-top:8px">Si ya te llegó, podés calificarlo desde <a href="/mis-pedidos/?calificar=${picoTrackEsc((order && order.firestoreId) || '')}">Mis pedidos</a>.</p>` : ''}
+      ${status === 'entregado' ? `<p class="pico-seg-sub" style="margin-top:8px">Si ya te llegó, podés calificarlo desde <a href="${glowupUrl('/mis-pedidos/?calificar=' + picoTrackEsc((order && order.firestoreId) || ''))}">Mis pedidos</a>.</p>` : ''}
     </div>`;
   } catch (e) {
     root.innerHTML = `<div class="pico-seg-card"><p>Error al buscar el rastreo. ${picoTrackEsc(e.message || '')}</p></div>`;

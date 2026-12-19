@@ -32,6 +32,27 @@ function esc(s) {
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+function isLocalSiteRef(val) {
+  if (!val || /^(?:https?:|\/\/|#|data:|mailto:|\.\.\/)/i.test(val)) return false;
+  if (val === './' || val === '.') return true;
+  if (val.endsWith('/')) return true;
+  return /\.(?:css|js|png|jpe?g|svg|ico|webp|webmanifest|json|xml|html)(?:[?#].*)?$/i.test(val)
+    || /^(?:css|js|imagenes|p|juego|mis-pedidos|mis-tarjetas|seguimiento|perfil|tarjetas|admin)\//.test(val);
+}
+
+function prefixForProductPage(html) {
+  // /p/{slug}/ está dos niveles bajo la raíz del sitio.
+  return html.replace(/\b(href|src|content)="([^"]*)"/g, (all, attr, val) => {
+    if (!isLocalSiteRef(val) || val.startsWith('../../')) return all;
+    if (val === './' || val === '.') return `${attr}="../../"`;
+    return `${attr}="../../${val}"`;
+  }).replace(/"(logo|image|url)": "([^"]*)"/g, (all, key, val) => {
+    if (!isLocalSiteRef(val) || val.startsWith('../../')) return all;
+    if (val === './' || val === '.') return `"${key}": "../../"`;
+    return `"${key}": "../../${val}"`;
+  });
+}
+
 const indexHtml = fs.readFileSync(INDEX_PATH, 'utf8');
 fs.mkdirSync(OUT_DIR, { recursive: true });
 const urls = ['/'];
@@ -41,7 +62,7 @@ for (const p of catalog) {
   fs.mkdirSync(dir, { recursive: true });
   const title = `${p.name} · GlowUpSV`;
   const desc = (p.desc || `Compra ${p.name} en GlowUpSV. Envío a domicilio.`).slice(0, 160);
-  let html = indexHtml
+  let html = prefixForProductPage(indexHtml)
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`);
   html = html.replace('</head>', `<script>window.__GLOWUP_OPEN_PRODUCT__=${JSON.stringify(slug)};</script>\n</head>`);

@@ -31,7 +31,8 @@ function _normalizeGroupColors(raw) {
     if (!c || typeof c !== 'object') return;
     const label = (c.label != null && String(c.label).trim()) ? String(c.label).trim() : '';
     const color = (c.color != null && String(c.color).trim()) ? String(c.color).trim() : '';
-    const imageUrl = (c.imageUrl != null && String(c.imageUrl).trim()) ? String(c.imageUrl).trim() : '';
+    const imageUrlRaw = (c.imageUrl != null && String(c.imageUrl).trim()) ? String(c.imageUrl).trim() : '';
+    const imageUrl = (imageUrlRaw && typeof glowupUrl === 'function') ? glowupUrl(imageUrlRaw) : imageUrlRaw;
     const enabled = c.enabled === false ? false : true;
     if (!label && !color) return;
     const id = (c.id != null && String(c.id).trim())
@@ -88,7 +89,8 @@ function normalizeExtraImageUrls(raw, primaryUrl) {
   const seen = new Set(primary ? [primary] : []);
   const out = [];
   (Array.isArray(raw) ? raw : []).forEach(u => {
-    const s = (u != null && String(u).trim()) ? String(u).trim() : '';
+    const rawUrl = (u != null && String(u).trim()) ? String(u).trim() : '';
+    const s = (rawUrl && typeof glowupUrl === 'function') ? glowupUrl(rawUrl) : rawUrl;
     if (!s || seen.has(s)) return;
     seen.add(s);
     out.push(s);
@@ -158,7 +160,8 @@ function applyRawProducts(rawProducts, opts) {
     const variantColor = (d.variantColor && String(d.variantColor).trim()) ? String(d.variantColor).trim() : '';
     // false = deshabilitada en inventario (p.ej. sin stock de ese color). Ausente = habilitada.
     const variantEnabled = d.variantEnabled === false ? false : true;
-    const primaryImg = d.imageUrl || '';
+    const primaryImgRaw = d.imageUrl || '';
+    const primaryImg = (primaryImgRaw && typeof glowupUrl === 'function') ? glowupUrl(primaryImgRaw) : primaryImgRaw;
     const p = {
       id:    d.id,
       name:  d.name  || 'Producto',

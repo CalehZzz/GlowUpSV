@@ -5,20 +5,57 @@
 <title>Redirigiendo…</title>
 <script>
 (function () {
-  var path = location.pathname || '';
+  var APP_ROOTS = {
+    'mis-pedidos': true,
+    seguimiento: true,
+    perfil: true,
+    'mis-tarjetas': true,
+    tarjetas: true,
+    admin: true,
+    juego: true,
+    p: true
+  };
+
+  function siteBase() {
+    var host = String(location.hostname || '').toLowerCase();
+    var segs = String(location.pathname || '/').split('/').filter(Boolean);
+    if (/\.github\.io$/i.test(host) && segs.length) {
+      var user = host.replace(/\.github\.io$/i, '');
+      var first = segs[0];
+      if (first && first.toLowerCase() !== user && !APP_ROOTS[first.toLowerCase()] && first.indexOf('.') === -1) {
+        return '/' + first + '/';
+      }
+    }
+    var i = 0;
+    while (i < segs.length && !APP_ROOTS[String(segs[i]).toLowerCase()]) i += 1;
+    if (i > 0 && i < segs.length) return '/' + segs.slice(0, i).join('/') + '/';
+    return '/';
+  }
+
+  function appPath(pathname, base) {
+    var path = String(pathname || '/');
+    var baseNoTrail = base.replace(/\/$/, '');
+    if (base === '/') return path;
+    if (path === baseNoTrail || path === base) return '/';
+    if (path.indexOf(baseNoTrail + '/') === 0) return path.slice(baseNoTrail.length) || '/';
+    return path;
+  }
+
+  var base = siteBase();
+  var path = appPath(location.pathname || '', base);
   // /tarjetas/CODIGO → /tarjetas/?c=CODIGO (GitHub Pages / hosting estático)
   var m = path.match(/^\/tarjetas\/([^\/]+)\/?$/i);
   if (m && m[1] && m[1].toLowerCase() !== 'index.html') {
-    location.replace('/tarjetas/?c=' + encodeURIComponent(m[1]));
+    location.replace(base + 'tarjetas/?c=' + encodeURIComponent(m[1]));
     return;
   }
   // /p/slug sin HTML generado aún → misma SPA con ?p=slug (abre el modal)
   var p = path.match(/^\/p\/([^\/]+)\/?$/i);
   if (p && p[1] && p[1].toLowerCase() !== 'index.html') {
-    location.replace('/?p=' + encodeURIComponent(p[1]));
+    location.replace(base + '?p=' + encodeURIComponent(p[1]));
     return;
   }
-  location.replace('/');
+  location.replace(base);
 })();
 </script>
 </head>

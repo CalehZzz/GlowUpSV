@@ -7,7 +7,11 @@
 const GLOWUP_DEFAULT_TITLE = 'GlowUpSV · Looksmaxxing y grooming para hombres';
 const GLOWUP_DEFAULT_DESC =
   'Tienda en línea de looksmaxxing y grooming para hombres en El Salvador. Pedidos con envío a domicilio.';
-const GLOWUP_DEFAULT_OG_IMAGE = '/og-image.png';
+const GLOWUP_DEFAULT_OG_IMAGE = (typeof glowupUrl === 'function' ? glowupUrl('/og-image.png') : '/og-image.png');
+
+function glowupSeoPath(pathname) {
+  return typeof glowupAppPath === 'function' ? glowupAppPath(pathname || '/') : (pathname || '/');
+}
 
 let _picoSeoOpening = false;
 let _picoSeoOpenedOnce = false;
@@ -30,16 +34,16 @@ function productPublicSlug(p) {
 }
 
 function isProductSeoPath(pathname) {
-  return /^\/p\/[^/]+\/?$/i.test(pathname || '');
+  return /^\/p\/[^/]+\/?$/i.test(glowupSeoPath(pathname || ''));
 }
 
 function isCatalogSpaPath(pathname) {
-  const n = typeof normPath === 'function' ? normPath(pathname || '/') : (pathname || '/');
+  const n = typeof normPath === 'function' ? normPath(glowupSeoPath(pathname || '/')) : glowupSeoPath(pathname || '/');
   return n === '/' || n.startsWith('/p/');
 }
 
 function productSlugFromLocation() {
-  const path = location.pathname || '';
+  const path = glowupSeoPath(location.pathname || '');
   const m = path.match(/^\/p\/([^/]+)\/?$/i);
   if (m && m[1]) return decodeURIComponent(m[1]);
   try {
@@ -143,7 +147,7 @@ function setProductSeoUrl(p) {
   if (!p || !p.id) return;
   const slug = productPublicSlug(p);
   if (!slug) return;
-  const path = '/p/' + slug + '/';
+  const path = (typeof glowupUrl === 'function' ? glowupUrl('/p/' + slug + '/') : ('/p/' + slug + '/'));
   updateProductDocumentMeta(p);
   hideSeoProductBoot();
   const cur = typeof normPath === 'function' ? normPath(location.pathname) : location.pathname;
@@ -172,7 +176,7 @@ function clearProductSeoUrl() {
     restoreDefaultDocumentMeta();
     return;
   }
-  history.pushState({ glowupProduct: null }, '', '/');
+  history.pushState({ glowupProduct: null }, '', (typeof glowupUrl === 'function' ? glowupUrl('/') : '/'));
   restoreDefaultDocumentMeta();
 }
 

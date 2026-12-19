@@ -3,7 +3,7 @@
 // ════════════════════════════════════════════════════════════════
 
 const STAMP_QR_COLOR = '#1E72B0';
-const STAMP_LOGO_URL = '/logo.png';
+const STAMP_LOGO_URL = glowupUrl('/logo.png');
 
 function getStampCodeFromUrl() {
   try {
@@ -76,7 +76,7 @@ function renderStampSlots(sellos) {
     if (i <= n) {
       html += `<div class="stamp-slot filled" title="Sello ${i} · GlowUpSV">
         <span class="pico-stamp" aria-hidden="true">
-          <img class="pico-stamp-logo" src="/LogoBlack.png" alt="" loading="lazy" decoding="async">
+          <img class="pico-stamp-logo" src="${glowupUrl('/LogoBlack.png')}" alt="" loading="lazy" decoding="async">
         </span>
         <span class="sr-only">Sello ${i}</span>
       </div>`;
@@ -257,7 +257,7 @@ async function stampAdminDelete() {
     if (hard) {
       await ref.delete();
       if (msg) { msg.style.color = 'var(--green)'; msg.textContent = 'Tarjeta eliminada.'; }
-      setTimeout(() => { location.href = '/mis-tarjetas/'; }, 900);
+      setTimeout(() => { location.href = glowupUrl('/mis-tarjetas/'); }, 900);
     } else {
       await ref.update({
         status: 'cancelled',
@@ -314,7 +314,7 @@ async function stampAdminMarkUsedInPerson() {
 function renderStampQr(code) {
   const box = document.getElementById('stampQrBox');
   if (!box || typeof QRCodeStyling === 'undefined') return;
-  const url = '/tarjetas/' + encodeURIComponent(code);
+  const url = location.origin + glowupUrl('/tarjetas/' + encodeURIComponent(code));
   box.innerHTML = '';
   const qr = new QRCodeStyling({
     width: 220,
