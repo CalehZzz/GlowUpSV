@@ -1,21 +1,20 @@
 // ════════════════════════════════════════════════════════════════
 // GlowUpSV · Firebase + estado global de la app
-// Las credenciales reales las carga el dueño más adelante.
-// No reutilizar el proyecto ni las claves de pico.
+// Proyecto Firebase de GlowUpSV. No reutilizar las claves de pico.
 // ════════════════════════════════════════════════════════════════
 
 // ═══════════════════════════════════════════════════
-//  FIREBASE INIT  (placeholders / variables de entorno en hosting)
+//  FIREBASE INIT
 // ═══════════════════════════════════════════════════
 const firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
+  apiKey: "AIzaSyAl3JT6DA0FpPFFOyKAcEUF-R_2gWkoC0A",
+  authDomain: "glowupsv-d0dc0.firebaseapp.com",
   databaseURL: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: "",
-  measurementId: ""
+  projectId: "glowupsv-d0dc0",
+  storageBucket: "glowupsv-d0dc0.firebasestorage.app",
+  messagingSenderId: "572440993302",
+  appId: "1:572440993302:web:799fc4aa19062dfec19f37",
+  measurementId: "G-RYFFPLT7L0"
 };
 
 const FIREBASE_CONFIGURED = !!(
