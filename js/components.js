@@ -8,7 +8,7 @@
 <!-- ═══ NAV ═══ -->
 <nav id="mainNav">
   <div class="brand" onclick="goHomeFromLogo()">
-    <img src="/logo.png" class="brand-icon" alt="GlowUpSV">
+    <img src="${glowupUrl('/logo.png')}" class="brand-icon" alt="GlowUpSV">
     <span class="brand-name">GlowUpSV</span>
   </div>
   <div class="nav-right">

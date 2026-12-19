@@ -27,7 +27,7 @@ function stampCardBadge(c) {
 }
 
 function stampCardViewUrl(code) {
-  return '/tarjetas/?c=' + encodeURIComponent(code);
+  return glowupUrl('/tarjetas/?c=' + encodeURIComponent(code));
 }
 
 function initStampCardsListPage() {

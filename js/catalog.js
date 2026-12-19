@@ -1337,20 +1337,20 @@ function _igniteDescuentosBtn(btn) {
 }
 
 // Precarga el logo pastel para el swap al entrar a Descuentos.
-try { (new Image()).src = '/logo-discount.png'; } catch (_) {}
-try { (new Image()).src = '/logo-christmas.png'; } catch (_) {}
+try { (new Image()).src = glowupUrl('/logo-discount.png'); } catch (_) {}
+try { (new Image()).src = glowupUrl('/logo-christmas.png'); } catch (_) {}
 
 function _syncDiscountBrandLogo() {
   const img = document.querySelector('#mainNav .brand-icon');
   if (!img) return;
   const holiday = document.body.classList.contains('holiday-theme');
-  let next = '/logo.png';
+  let next = glowupUrl('/logo.png');
   let alt = 'GlowUpSV';
   if (discountMode) {
-    next = '/logo-discount.png';
+    next = glowupUrl('/logo-discount.png');
     alt = 'GlowUpSV Ofertas';
   } else if (holiday) {
-    next = (typeof HOLIDAY_LOGO_URL !== 'undefined' ? HOLIDAY_LOGO_URL : '/logo-christmas.png');
+    next = (typeof HOLIDAY_LOGO_URL !== 'undefined' ? HOLIDAY_LOGO_URL : glowupUrl('/logo-christmas.png'));
     alt = 'GlowUpSV Navidad';
   }
   // Cancelar morph pendiente SIEMPRE (evita que un swap viejo pise el logo

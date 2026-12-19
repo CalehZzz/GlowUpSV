@@ -318,7 +318,10 @@ async function restoreStockForOrderItems(items) {
 
 function glowupPublicOrigin() {
   try {
-    if (location && location.origin && location.origin !== "null") return location.origin;
+    if (location && location.origin && location.origin !== "null") {
+      var base = (typeof GLOWUP_BASE === "string" ? GLOWUP_BASE : "/").replace(/\/$/, "");
+      return location.origin + base;
+    }
   } catch (_) {}
   return "";
 }

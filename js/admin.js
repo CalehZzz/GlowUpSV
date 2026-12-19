@@ -1137,7 +1137,7 @@ async function setTrackingId(firestoreId) {
     if (!tid) { showToast('Este pedido no tiene código para el rastreo GlowUpSV'); return; }
     trackingUrl = (typeof picoTrackingPageUrl === 'function')
       ? picoTrackingPageUrl(tid)
-      : ('/seguimiento/?id=' + encodeURIComponent(tid));
+      : glowupUrl('/seguimiento/?id=' + encodeURIComponent(tid));
   } else {
     const rawUrl = (urlInput?.value || '').trim();
     tid = (input?.value || '').trim();

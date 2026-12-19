@@ -7,13 +7,13 @@
 // ═══════════════════════════════════════════════════
 // Mapa de páginas → archivos HTML (estructura multipágina).
 const PAGE_URLS = {
-  catalog:     '/',
-  myOrders:    '/mis-pedidos/',
-  adminPanel:  '/admin/',
-  profile:     '/perfil/',
-  stampCards:  '/mis-tarjetas/',
-  juego:       '/juego/',
-  seguimiento: '/seguimiento/'
+  catalog:     glowupUrl('/'),
+  myOrders:    glowupUrl('/mis-pedidos/'),
+  adminPanel:  glowupUrl('/admin/'),
+  profile:     glowupUrl('/perfil/'),
+  stampCards:  glowupUrl('/mis-tarjetas/'),
+  juego:       glowupUrl('/juego/'),
+  seguimiento: glowupUrl('/seguimiento/')
 };
 
 // Normaliza una ruta para comparar (quita index.html y barras finales).
@@ -94,21 +94,21 @@ function initPageAfterAuth() {
       renderProfile();
     } else {
       showToast('Inicia sesión para ver tu perfil');
-      setTimeout(() => { location.href = '/'; }, 1300);
+      setTimeout(() => { location.href = PAGE_URLS.catalog; }, 1300);
     }
   } else if (page === 'adminPanel') {
     if (isAdmin) {
       renderAdminPanel();
     } else {
       showToast('Acceso solo para administradores');
-      setTimeout(() => { location.href = '/'; }, 1300);
+      setTimeout(() => { location.href = PAGE_URLS.catalog; }, 1300);
     }
   } else if (page === 'stampCards') {
     if (currentUser) {
       if (typeof initStampCardsListPage === 'function') initStampCardsListPage();
     } else {
       showToast('Inicia sesión para ver tus tarjetas');
-      setTimeout(() => { location.href = '/'; }, 1300);
+      setTimeout(() => { location.href = PAGE_URLS.catalog; }, 1300);
     }
   } else if (page === 'juego') {
     if (isAdmin) {
@@ -117,7 +117,7 @@ function initPageAfterAuth() {
       if (typeof initLedArenaPage === 'function') initLedArenaPage();
     } else {
       showToast('Acceso solo para administradores');
-      setTimeout(() => { location.href = '/'; }, 1300);
+      setTimeout(() => { location.href = PAGE_URLS.catalog; }, 1300);
     }
   }
   // 'catalog' se renderiza vía loadProducts() -> renderProducts().

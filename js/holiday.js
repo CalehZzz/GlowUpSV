@@ -3,13 +3,13 @@
 // Nieve, logo, trineo-carrito con regalos y decoraciones.
 // ════════════════════════════════════════════════════════════════
 
-const HOLIDAY_LOGO_URL = '/logo-christmas.png';
-const HOLIDAY_SLEIGH_URL = '/imagenes/holiday/sleigh.png';
+const HOLIDAY_LOGO_URL = glowupUrl('/logo-christmas.png');
+const HOLIDAY_SLEIGH_URL = glowupUrl('/imagenes/holiday/sleigh.png');
 const HOLIDAY_GIFT_URLS = [
-  '/imagenes/holiday/gift.png',
-  '/imagenes/holiday/gift-green.svg',
-  '/imagenes/holiday/gift-blue.svg',
-  '/imagenes/holiday/gift-gold.svg'
+  glowupUrl('/imagenes/holiday/gift.png'),
+  glowupUrl('/imagenes/holiday/gift-green.svg'),
+  glowupUrl('/imagenes/holiday/gift-blue.svg'),
+  glowupUrl('/imagenes/holiday/gift-gold.svg')
 ];
 
 try { (new Image()).src = HOLIDAY_LOGO_URL; } catch (_) {}
@@ -48,7 +48,7 @@ function _syncHolidayBrandLogoFallback() {
   const img = document.querySelector('#mainNav .brand-icon');
   if (!img) return;
   const holiday = document.body.classList.contains('holiday-theme');
-  const next = holiday ? HOLIDAY_LOGO_URL : '/logo.png';
+  const next = holiday ? HOLIDAY_LOGO_URL : glowupUrl('/logo.png');
   if (img.getAttribute('src') === next) return;
   img.src = next;
   img.alt = holiday ? 'GlowUpSV Navidad' : 'GlowUpSV';
@@ -61,19 +61,19 @@ function ensureHolidayDecor() {
     const garland = document.createElement('div');
     garland.className = 'holiday-garland';
     garland.setAttribute('aria-hidden', 'true');
-    garland.innerHTML = '<img src="/imagenes/holiday/lights.png" alt="">';
+    garland.innerHTML = '<img src="' + glowupUrl('/imagenes/holiday/lights.png') + '" alt="">';
     nav.appendChild(garland);
 
     const left = document.createElement('div');
     left.className = 'holiday-nav-ornament is-left';
     left.setAttribute('aria-hidden', 'true');
-    left.innerHTML = '<img src="/imagenes/holiday/ornament.svg" alt="">';
+    left.innerHTML = '<img src="' + glowupUrl('/imagenes/holiday/ornament.svg') + '" alt="">';
     nav.appendChild(left);
 
     const right = document.createElement('div');
     right.className = 'holiday-nav-ornament is-right';
     right.setAttribute('aria-hidden', 'true');
-    right.innerHTML = '<img src="/imagenes/holiday/bell.svg" alt="">';
+    right.innerHTML = '<img src="' + glowupUrl('/imagenes/holiday/bell.svg') + '" alt="">';
     nav.appendChild(right);
   }
 
@@ -81,7 +81,7 @@ function ensureHolidayDecor() {
   if (title && !title.querySelector('.holiday-title-holly')) {
     const img = document.createElement('img');
     img.className = 'holiday-title-holly';
-    img.src = '/imagenes/holiday/holly.png';
+    img.src = glowupUrl('/imagenes/holiday/holly.png');
     img.alt = '';
     img.setAttribute('aria-hidden', 'true');
     title.appendChild(img);
@@ -91,7 +91,7 @@ function ensureHolidayDecor() {
   if (footBrand && !footBrand.querySelector('.holiday-foot-wreath')) {
     const wreath = document.createElement('img');
     wreath.className = 'holiday-foot-wreath';
-    wreath.src = '/imagenes/holiday/wreath.png';
+    wreath.src = glowupUrl('/imagenes/holiday/wreath.png');
     wreath.alt = '';
     wreath.setAttribute('aria-hidden', 'true');
     footBrand.insertBefore(wreath, footBrand.firstChild);
