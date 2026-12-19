@@ -3,7 +3,7 @@
 // Google Maps JavaScript API + Places API (New)
 // ════════════════════════════════════════════════════════════════
 
-const GOOGLE_MAPS_API_KEY = ''; // Placeholder: el dueño suministrará la clave de GlowUpSV
+const GOOGLE_MAPS_API_KEY = 'AIzaSyAHiG8iCKQeS5FMLxfvPJJllnnPdxsfYOw';
 // Centro por defecto: San Salvador, El Salvador
 const SHIP_MAP_DEFAULT = { lat: 13.6929, lng: -89.2182 };
 const SHIP_MAP_DEFAULT_ZOOM = 12;
