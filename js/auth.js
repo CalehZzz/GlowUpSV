@@ -121,7 +121,6 @@ function updateNavAuth() {
     const invBtn = document.getElementById('inventoryNavBtn');
     isAdmin ? invBtn.classList.remove('hidden') : invBtn.classList.add('hidden');
     setJuegoVisible(!!isAdmin);
-    if (typeof syncQuoteAccess === 'function') syncQuoteAccess();
     // Preview de Descuentos solo para admin
     if (!isAdmin && typeof discountMode !== 'undefined' && discountMode) {
       discountMode = false;
@@ -138,7 +137,6 @@ function updateNavAuth() {
     if (typeof setHolidayTheme === 'function') setHolidayTheme(true);
     document.getElementById('inventoryNavBtn').classList.add('hidden');
     setJuegoVisible(false);
-    if (typeof syncQuoteAccess === 'function') syncQuoteAccess();
     // Salir del preview de descuentos si ya no hay sesión admin
     if (typeof discountMode !== 'undefined' && discountMode) {
       discountMode = false;

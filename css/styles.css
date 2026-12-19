@@ -1703,163 +1703,6 @@ body.discount-mode .sponsor-cta{display:none !important}
   .sponsor-cta-go{display:none}
 }
 
-/* ─── Cotizador IA ─── */
-.quote-fab{
-  position:fixed;right:18px;bottom:18px;z-index:280;
-  display:inline-flex;align-items:center;gap:8px;
-  padding:12px 16px;border:none;border-radius:999px;cursor:pointer;
-  font-family:var(--font);font-size:.88rem;font-weight:700;color:#fff;
-  background:linear-gradient(135deg,var(--b500),var(--b600));
-  box-shadow:0 12px 30px rgba(196,163,90,.28);
-  transition:transform .18s var(--ease),box-shadow .18s,opacity .18s;
-}
-.quote-fab:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(196,163,90,.34)}
-.quote-fab:active{transform:scale(.97)}
-.quote-fab.hidden{opacity:0;pointer-events:none;transform:translateY(8px)}
-.quote-fab-ico{flex:none}
-.quote-overlay{
-  position:fixed;inset:0;z-index:320;background:rgba(232,223,210,.34);
-  opacity:0;pointer-events:none;transition:opacity .22s;
-}
-.quote-overlay.open{opacity:1;pointer-events:auto}
-body.quote-open{
-  overflow:hidden;position:fixed;width:100%;left:0;right:0;
-}
-.quote-panel{
-  position:fixed;z-index:321;right:16px;bottom:16px;
-  width:min(400px,calc(100vw - 24px));height:min(640px,calc(100vh - 32px));
-  display:flex;flex-direction:column;
-  background:var(--white);border-radius:22px;
-  box-shadow:0 24px 70px rgba(232,223,210,.22);
-  transform:translateY(18px) scale(.98);opacity:0;pointer-events:none;
-  transition:transform .28s var(--spring),opacity .22s;
-  overflow:hidden;
-  overscroll-behavior:contain;
-}
-.quote-panel.open{transform:none;opacity:1;pointer-events:auto}
-.quote-hd{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
-  padding:16px 16px 12px;border-bottom:1px solid rgba(232,223,210,.06);
-}
-.quote-hd h2{margin:0;font-size:1.05rem;font-weight:800;letter-spacing:-.02em;color:var(--g900)}
-.quote-sub{margin:4px 0 0;font-size:.78rem;color:var(--g400);line-height:1.35}
-.quote-msgs{
-  flex:1;min-height:0;overflow:auto;padding:14px 14px 8px;
-  display:flex;flex-direction:column;gap:10px;
-  background:linear-gradient(180deg,#f7f9fc 0%,#fff 42%);
-  overscroll-behavior:contain;
-  -webkit-overflow-scrolling:touch;
-  touch-action:pan-y;
-}
-.quote-bubble{
-  max-width:92%;padding:10px 12px;border-radius:16px;
-  font-size:.86rem;line-height:1.45;color:var(--g800);
-  box-shadow:0 1px 0 rgba(232,223,210,.04);
-}
-.quote-bubble-bot{
-  align-self:flex-start;background:var(--white);border:1px solid rgba(232,223,210,.06);
-  border-bottom-left-radius:6px;
-}
-.quote-bubble-user{
-  align-self:flex-end;background:linear-gradient(135deg,var(--b500),var(--b600));color:#fff;
-  border-bottom-right-radius:6px;
-}
-.quote-thumb{display:block;max-width:180px;max-height:140px;border-radius:12px;margin-top:6px;object-fit:cover}
-.quote-reply-text{margin-bottom:8px;color:var(--g700)}
-.quote-reply-off{color:#9a3412}
-.quote-identified{font-size:.78rem;color:var(--b600);margin:0 0 10px}
-.quote-identified b{color:var(--g900)}
-.quote-block{margin-top:8px}
-.quote-block-h{
-  font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
-  margin:0 0 6px;
-}
-.quote-block-match .quote-block-h{color:#047857}
-.quote-block-alt .quote-block-h{color:#b45309}
-.quote-card{
-  display:flex;align-items:center;gap:10px;padding:10px;
-  border:1px solid rgba(232,223,210,.08);border-radius:14px;background:#fbfcfe;margin-bottom:6px;
-}
-.quote-card-alt{
-  background:#fffbeb;border-color:rgba(245,158,11,.28);
-}
-.quote-card-main{flex:1;min-width:0}
-.quote-card-name{font-size:.86rem;font-weight:700;color:var(--g900);line-height:1.25}
-.quote-card-meta{display:flex;gap:10px;margin-top:3px;font-size:.76rem;align-items:center}
-.quote-price{font-weight:800;color:var(--b600)}
-.quote-stock{font-weight:700}
-.quote-stock-ok{color:#047857}
-.quote-stock-low{color:#b45309}
-.quote-stock-none{color:#b91c1c}
-.quote-card-reason{margin-top:5px;font-size:.74rem;color:#78716c;line-height:1.35}
-.quote-diff-lbl{font-weight:800;color:#b45309}
-.quote-add{
-  flex:none;border:none;border-radius:999px;padding:8px 12px;cursor:pointer;
-  font-family:var(--font);font-size:.75rem;font-weight:700;color:#fff;
-  background:var(--b600);
-}
-.quote-add:hover{background:var(--b700)}
-.quote-contact{
-  margin-top:12px;padding:10px 12px;border-radius:14px;
-  background:rgba(196,163,90,.06);border:1px solid rgba(196,163,90,.12);
-  font-size:.78rem;color:var(--g600);line-height:1.4;
-}
-.quote-wa{
-  display:inline-flex;margin-top:6px;font-weight:700;color:var(--b600);text-decoration:none;
-}
-.quote-preview{
-  position:relative;padding:0 14px 8px;
-}
-.quote-preview img{
-  display:block;width:88px;height:88px;object-fit:cover;border-radius:12px;
-  border:1px solid rgba(232,223,210,.08);
-}
-.quote-preview-x{
-  position:absolute;top:0;left:90px;width:24px;height:24px;border:none;border-radius:50%;
-  background:var(--g900);color:#fff;cursor:pointer;font-size:.7rem;
-}
-.quote-compose{
-  display:flex;align-items:flex-end;gap:8px;padding:10px 12px 12px;
-  border-top:1px solid rgba(232,223,210,.06);background:var(--white);
-}
-.quote-attach-row{display:flex;align-items:center;gap:6px;flex:none}
-.quote-attach{
-  flex:none;width:40px;height:40px;border-radius:12px;
-  display:inline-flex;align-items:center;justify-content:center;
-  background:var(--g50,#f5f5f7);color:var(--g600);cursor:pointer;
-  border:1px solid rgba(232,223,210,.06);
-}
-.quote-input{
-  flex:1;min-width:0;resize:none;max-height:120px;
-  border:1.5px solid rgba(232,223,210,.1);border-radius:14px;
-  padding:10px 12px;font-family:var(--font);font-size:16px;line-height:1.35;
-  color:var(--g900);background:var(--white);
-}
-.quote-input::placeholder{color:var(--g400);font-size:16px;opacity:1}
-.quote-input:focus{outline:none;border-color:rgba(196,163,90,.45);box-shadow:0 0 0 3px rgba(196,163,90,.12)}
-.quote-send{
-  flex:none;width:42px;height:42px;border:none;border-radius:14px;cursor:pointer;
-  font-size:1.1rem;font-weight:800;color:#fff;
-  background:linear-gradient(135deg,var(--b500),var(--b600));
-}
-.quote-send:disabled{opacity:.55;cursor:not-allowed}
-@media (max-width:560px){
-  .quote-fab{right:14px;bottom:14px;padding:11px 14px}
-  .quote-panel{
-    right:0;bottom:0;width:100vw;height:min(92vh,720px);
-    border-radius:22px 22px 0 0;
-  }
-}
-body.discount-mode .quote-fab{
-  background:linear-gradient(135deg,#ff8a80,#e57373);
-  box-shadow:0 12px 30px rgba(229,115,115,.28);
-}
-body.discount-mode .quote-bubble-user,
-body.discount-mode .quote-send,
-body.discount-mode .quote-add{
-  background:linear-gradient(135deg,#ff8a80,#e57373);
-}
-
 /* ═══════════════════════════════════════════════════════════════
    TEMA NAVIDEÑO (body.holiday-theme — para todos)
    Paleta del logo: rojo festivo + verde bosque + oro + nieve.
@@ -2002,11 +1845,6 @@ body.holiday-theme:not(.discount-mode) .btn-sec:hover{
 body.holiday-theme:not(.discount-mode) .add-btn:hover{
   background:linear-gradient(180deg,#fff8ef,#ffe4c8);
   box-shadow:0 3px 0 #6e1212,0 8px 18px rgba(178,34,34,.22);
-}
-body.holiday-theme:not(.discount-mode) .quote-fab{
-  background:linear-gradient(180deg,#fffdf8,#fff1e0);color:#8b1a1a;
-  border:2px solid #b22222;
-  box-shadow:0 2px 0 #8b1a1a,0 10px 22px rgba(178,34,34,.16);
 }
 
 /* Carrito panel */
@@ -2196,12 +2034,6 @@ body.holiday-theme:not(.discount-mode) .toast{
   background:linear-gradient(135deg,#1a2418,#2e5a27);
   box-shadow:0 12px 28px rgba(30,50,24,.3);
 }
-body.holiday-theme:not(.discount-mode) .quote-bubble-user,
-body.holiday-theme:not(.discount-mode) .quote-send,
-body.holiday-theme:not(.discount-mode) .quote-add{
-  background:linear-gradient(180deg,#fffdf8,#fff1e0);color:#8b1a1a;
-  border:1.5px solid #b22222;
-}
 
 @media (max-width:720px){
   body.holiday-theme .holiday-garland{top:-14px;height:28px}
@@ -2358,9 +2190,6 @@ nav{
 .site-footer{background:#0c0a08;color:var(--g300);border-top:1px solid rgba(196,163,90,.14)}
 .foot-brand,.foot-h,.foot-link:hover,.foot-ship-free{color:#d4af37}
 .otab.active{background:linear-gradient(135deg,#c4a35a,#d4af37);color:#12100e;border-color:transparent}
-.quote-preview-x{background:#d4af37;color:#12100e}
-.quote-msgs{background:linear-gradient(180deg,#161310 0%,#1a1613 42%)}
-.quote-card{background:#1a1613}
 .finput,.search-wrap input{color:var(--g900)}
 .finput{background:#12100e;border-color:rgba(196,163,90,.22)}
 .finput:focus,.search-wrap:focus-within{border-color:#c4a35a;box-shadow:0 0 0 4px rgba(196,163,90,.18)}
