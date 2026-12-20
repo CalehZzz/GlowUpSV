@@ -285,11 +285,6 @@ function _writeProdCacheIdle(data, syncTs) {
 //  LOAD PRODUCTS FROM FIRESTORE
 // ═══════════════════════════════════════════════════
 async function loadProducts() {
-  if (typeof USE_MOCK_CATALOG !== 'undefined' && USE_MOCK_CATALOG && Array.isArray(MOCK_CATALOG)) {
-    applyRawProducts(MOCK_CATALOG, { keepPage: false, force: true });
-    return;
-  }
-
   const gen = ++_loadProductsGen;
   const loadEl = document.getElementById('loadingProducts');
   const gridEl = document.getElementById('productsGrid');
