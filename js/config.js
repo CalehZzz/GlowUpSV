@@ -8,7 +8,7 @@
 // ═══════════════════════════════════════════════════
 const firebaseConfig = {
   apiKey: "AIzaSyAl3JT6DA0FpPFFOyKAcEUF-R_2gWkoC0A",
-  authDomain: "glowupsv-d0dc0.firebaseapp.com",
+  authDomain: "auth.glowupsv.com",
   databaseURL: "",
   projectId: "glowupsv-d0dc0",
   storageBucket: "glowupsv-d0dc0.firebasestorage.app",
