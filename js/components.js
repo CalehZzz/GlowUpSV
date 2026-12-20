@@ -25,7 +25,7 @@
           <button class="nbtn nbtn-ghost" onclick="showPage('adminPanel');closeNavMenu()" style="color:var(--b600);font-weight:700">Admin</button>
         </span>
         <span id="inventoryNavBtn" class="hidden">
-          <button class="nbtn nbtn-ghost" onclick="window.open('https://github.com/CalehZzz/GlowUpSVInventory','_blank');closeNavMenu()" style="color:var(--b600);font-weight:700">Inventario</button>
+          <button class="nbtn nbtn-ghost" onclick="window.open('https://calehzzz.github.io/GlowUpSVInventory/','_blank');closeNavMenu()" style="color:var(--b600);font-weight:700">Inventario</button>
         </span>
         <span id="stampsNavBtn" class="hidden">
           <button class="nbtn nbtn-ghost nbtn-stamps" id="stampsNavLabelBtn" onclick="showPage('stampCards');closeNavMenu()">Mis tarjetas</button>
