@@ -1889,6 +1889,11 @@ exports.restaurarCreditosPedido = functions.https.onCall(async (data, context) =
 //  base64. Aquí se sanitiza el nombre, se detecta colisión y se hace
 //  commit a CalehZzz/GlowUpSV/imagenes/<nombre>.jpeg vía Contents API.
 //
+//  Esta callable tiene que permitir invocación no autenticada a nivel
+//  IAM (allUsers / Cloud Functions Invoker). Firebase Auth se valida
+//  dentro. Si el deploy deja la función privada, el navegador recibe
+//  HTTP 403 sin CORS y el inventario no puede subir fotos.
+//
 //  Secreto: firebase functions:secrets:set GITHUB_TOKEN
 //    (PAT fine-grained: Contents Read/Write solo en CalehZzz/GlowUpSV)
 // ════════════════════════════════════════════════════════════════
@@ -1897,7 +1902,7 @@ const GITHUB_IMG_SECRETS = ['GITHUB_TOKEN'];
 const GITHUB_IMG_OWNER = 'CalehZzz';
 const GITHUB_IMG_REPO = 'GlowUpSV';
 const GITHUB_IMG_BRANCH = 'main';
-const GITHUB_IMG_SITE = '';
+const GITHUB_IMG_SITE = 'https://glowupsv.com';
 const GITHUB_IMG_MAX_BASE64 = 4.5e6; // ~3.3 MB binario; callable Gen1 ~10 MB
 const GITHUB_IMG_RESERVED = new Set(['holiday', '.gitkeep']);
 
