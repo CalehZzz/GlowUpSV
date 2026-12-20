@@ -1,28 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>/</loc></url>
-  <url><loc>/p/limpiador-facial-diario--gu-face-cl/</loc></url>
-  <url><loc>/p/serum-vitamina-c-30-ml--gu-vitc-se/</loc></url>
-  <url><loc>/p/hidratante-mate-50-ml--gu-matte-m/</loc></url>
-  <url><loc>/p/contorno-de-ojos-con-cafeina--gu-eye-caf/</loc></url>
-  <url><loc>/p/protector-solar-facial-spf-50--gu-spf50/</loc></url>
-  <url><loc>/p/exfoliante-enzimatico--gu-enzyme-/</loc></url>
-  <url><loc>/p/shampoo-densificante--gu-density/</loc></url>
-  <url><loc>/p/acondicionador-ligero--gu-light-c/</loc></url>
-  <url><loc>/p/aceite-capilar-nutritivo--gu-hair-oi/</loc></url>
-  <url><loc>/p/cera-mate-de-textura--gu-matte-c/</loc></url>
-  <url><loc>/p/polvo-de-volumen--gu-volume-/</loc></url>
-  <url><loc>/p/aceite-de-barba--gu-beard-o/</loc></url>
-  <url><loc>/p/balsamo-de-barba--gu-beard-b/</loc></url>
-  <url><loc>/p/shampoo-de-barba--gu-beard-w/</loc></url>
-  <url><loc>/p/cepillo-de-cerdas-para-barba--gu-beard-b/</loc></url>
-  <url><loc>/p/espuma-de-afeitar--gu-shave-f/</loc></url>
-  <url><loc>/p/balsamo-after-shave--gu-aftersh/</loc></url>
-  <url><loc>/p/rastrillo-de-seguridad--gu-safety-/</loc></url>
-  <url><loc>/p/eau-de-parfum-maderas--gu-edp-woo/</loc></url>
-  <url><loc>/p/desodorante-mineral--gu-mineral/</loc></url>
-  <url><loc>/p/gel-de-ducha-energizante--gu-body-wa/</loc></url>
-  <url><loc>/p/crema-corporal-ligera--gu-body-lo/</loc></url>
-  <url><loc>/p/kit-glow-up-esencial--gu-starter/</loc></url>
-  <url><loc>/p/toalla-facial-de-microfibra--gu-face-to/</loc></url>
+  <url>
+    <loc>https://glowupsv.com/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
 </urlset>

@@ -13,11 +13,10 @@ GlowUpSV es **solo en línea**. Todos los pedidos van con **envío a domicilio**
 
 No reutilizar credenciales de pico.
 
-- Firebase / Firestore: `js/config.js` apunta al proyecto `glowupsv-d0dc0` (bucket `glowupsv-d0dc0.firebasestorage.app`).
-- Wompi: secretos de Cloud Functions `WOMPI_APP_ID` y `WOMPI_API_SECRET` (aún pendientes de cargar).
+- Firebase / Firestore: `js/config.js` apunta al proyecto `glowupsv-d0dc0` (bucket `glowupsv-d0dc0.firebasestorage.app`). El catálogo se lee de la colección `productos`.
+- Pedidos: Cloud Functions del mismo proyecto (`crearPedido`, `crearEnlaceWompi`, webhook de Wompi).
 - Google Maps: `GOOGLE_MAPS_API_KEY` en `js/shipping-map.js`.
-
-Mientras `USE_MOCK_CATALOG` esté activo, el catálogo sale de `js/mock-catalog.js` (datos locales de demostración). El inicio de sesión y Firestore sí usan el proyecto real.
+- `authDomain` se queda en `glowupsv-d0dc0.firebaseapp.com` hasta que `auth.glowupsv.com` esté listo.
 
 ## Páginas
 

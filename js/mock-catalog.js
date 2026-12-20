@@ -266,4 +266,4 @@ const MOCK_CATALOG = [
     "updatedAt": 1
   }
 ];
-const USE_MOCK_CATALOG = true;
+const USE_MOCK_CATALOG = false;
