@@ -57,7 +57,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" data-photoswipe-css="1">
 <script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" data-photoswipe="1"></script>
@@ -81,9 +81,15 @@
   <h1 class="sr-only">GlowUpSV — Tienda en línea de looksmaxxing para hombres en El Salvador.</h1>
   <div class="catalog-wrap">
     <header class="cat-hero">
-      <span class="cat-hero-eyebrow">GlowUpSV · El Salvador</span>
-      <h2 class="cat-hero-title">GlowUpSV, donde tu rutina <span class="grad">se ve distinta</span>.</h2>
-      <p class="cat-hero-sub">Skincare, cabello, barba y estilo para hombres. Tienda en línea con envío a domicilio en todo El Salvador.</p>
+      <div class="cat-hero-copy">
+        <span class="cat-hero-eyebrow">GlowUpSV · El Salvador</span>
+        <h2 class="cat-hero-title">GlowUpSV, donde tu rutina <span class="grad">se ve distinta</span>.</h2>
+        <p class="cat-hero-sub">Skincare, cabello, barba y estilo para hombres. Tienda en línea con envío a domicilio en todo El Salvador.</p>
+      </div>
+      <aside class="cat-hero-panel">
+        <span class="cat-hero-panel-kicker">Pedido en línea</span>
+        <p>Envío a domicilio en todo El Salvador.</p>
+      </aside>
     </header>
     <button type="button" class="sponsor-cta" id="sponsorCta" onclick="openSponsorModal()" aria-label="Créditos GlowUpSV" style="display:none" hidden>
       <span class="sponsor-cta-badge">$50</span>
@@ -102,9 +108,11 @@
       <span class="led-arena-cta-go">Jugar</span>
     </a>
     <div class="cat-toolbar">
-      <span class="cat-title">Catálogo de productos</span>
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <span class="delivery-pill" title="Todos los pedidos van con envío a domicilio">Envío a domicilio</span>
+      <div class="cat-heading">
+        <span class="cat-title">Catálogo de productos</span>
+        <span class="delivery-note" title="Todos los pedidos van con envío a domicilio">Envío a domicilio</span>
+      </div>
+      <div class="cat-toolbar-search">
         <div class="search-wrap">
           <span class="search-ico" style="color:var(--g300)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
           <input type="text" id="searchInput" placeholder="Buscar producto..." oninput="filterProducts()">
